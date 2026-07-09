@@ -16,6 +16,15 @@
         .font-en-fr { font-family: 'Poppins', sans-serif; }
         .step-card { display: none; }
         .step-card.active { display: block; }
+        /* إخفاء أسهم الإدخال الافتراضية للمظهر الجمالي */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-ar transition-all duration-300">
@@ -29,7 +38,6 @@
             <span class="text-xl font-bold bg-gradient-to-l from-emerald-600 to-teal-500 bg-clip-text text-transparent" data-i18n="logo">بصمتي البيئية</span>
         </div>
         <div class="flex items-center gap-4">
-            <!-- زر تبديل اللغات الثلاثي -->
             <button onclick="rotateLanguage()" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">
                 <i class="fa-solid fa-globe text-emerald-500"></i>
                 <span id="langBtnText">English</span>
@@ -91,10 +99,10 @@
                                     <label class="block font-bold text-sm text-slate-700" data-i18n="q1-l1">المسافة المقطوعة بالسيارة (أسبوعيًا)</label>
                                     <span class="text-xs text-slate-400" data-i18n="q1-u1">كيلومتر</span>
                                 </div>
-                                <div class="flex items-center gap-3">
-                                    <button type="button" onclick="changeVal('car', -50)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
-                                    <input type="number" id="car" value="50" min="0" class="w-16 text-center font-bold text-slate-800 bg-transparent border-none text-lg pointer-events-none">
-                                    <button type="button" onclick="changeVal('car', 50)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="changeVal('car', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
+                                    <input type="number" id="car" value="0" min="0" class="w-20 text-center font-bold text-slate-800 bg-white border border-slate-200 rounded-xl py-1.5 text-lg focus:outline-none focus:border-emerald-500">
+                                    <button type="button" onclick="changeVal('car', 1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
                                 </div>
                             </div>
                             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between">
@@ -102,10 +110,10 @@
                                     <label class="block font-bold text-sm text-slate-700" data-i18n="q1-l2">استخدام النقل العمومي (حافلة، مترو)</label>
                                     <span class="text-xs text-slate-400" data-i18n="q1-u2">ساعات في الأسبوع</span>
                                 </div>
-                                <div class="flex items-center gap-3">
-                                    <button type="button" onclick="changeVal('public', -2)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
-                                    <input type="number" id="public" value="4" min="0" class="w-16 text-center font-bold text-slate-800 bg-transparent border-none text-lg pointer-events-none">
-                                    <button type="button" onclick="changeVal('public', 2)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="changeVal('public', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
+                                    <input type="number" id="public" value="0" min="0" class="w-20 text-center font-bold text-slate-800 bg-white border border-slate-200 rounded-xl py-1.5 text-lg focus:outline-none focus:border-emerald-500">
+                                    <button type="button" onclick="changeVal('public', 1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
                                 </div>
                             </div>
                         </div>
@@ -123,10 +131,10 @@
                                     <label class="block font-bold text-sm text-slate-700" data-i18n="q2-l1">قيمة فاتورة الكهرباء التقريبية (شهرين)</label>
                                     <span class="text-xs text-slate-400" data-i18n="q2-u1">دينار تونسي (TND)</span>
                                 </div>
-                                <div class="flex items-center gap-3">
-                                    <button type="button" onclick="changeVal('electricity', -20)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
-                                    <input type="number" id="electricity" value="60" min="0" class="w-16 text-center font-bold text-slate-800 bg-transparent border-none text-lg pointer-events-none">
-                                    <button type="button" onclick="changeVal('electricity', 20)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="changeVal('electricity', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
+                                    <input type="number" id="electricity" value="0" min="0" class="w-20 text-center font-bold text-slate-800 bg-white border border-slate-200 rounded-xl py-1.5 text-lg focus:outline-none focus:border-emerald-500">
+                                    <button type="button" onclick="changeVal('electricity', 1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
                                 </div>
                             </div>
                         </div>
@@ -144,9 +152,9 @@
                                     <label class="block font-bold text-sm text-slate-700" data-i18n="q3-l1">عدد الوجبات التي تحتوي على لحوم حمراء</label>
                                     <span class="text-xs text-slate-400" data-i18n="q3-u1">وجبات في الأسبوع</span>
                                 </div>
-                                <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-2">
                                     <button type="button" onclick="changeVal('meat', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
-                                    <input type="number" id="meat" value="3" min="0" class="w-16 text-center font-bold text-slate-800 bg-transparent border-none text-lg pointer-events-none">
+                                    <input type="number" id="meat" value="0" min="0" class="w-20 text-center font-bold text-slate-800 bg-white border border-slate-200 rounded-xl py-1.5 text-lg focus:outline-none focus:border-emerald-500">
                                     <button type="button" onclick="changeVal('meat', 1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
                                 </div>
                             </div>
@@ -165,9 +173,9 @@
                                     <label class="block font-bold text-sm text-slate-700" data-i18n="q4-l1">أكياس القمامة الممتلئة المنتجة عائلياً</label>
                                     <span class="text-xs text-slate-400" data-i18n="q4-u1">أكياس في الأسبوع</span>
                                 </div>
-                                <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-2">
                                     <button type="button" onclick="changeVal('waste', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
-                                    <input type="number" id="waste" value="4" min="0" class="w-16 text-center font-bold text-slate-800 bg-transparent border-none text-lg pointer-events-none">
+                                    <input type="number" id="waste" value="0" min="0" class="w-20 text-center font-bold text-slate-800 bg-white border border-slate-200 rounded-xl py-1.5 text-lg focus:outline-none focus:border-emerald-500">
                                     <button type="button" onclick="changeVal('waste', 1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
                                 </div>
                             </div>
@@ -186,9 +194,9 @@
                                     <label class="block font-bold text-sm text-slate-700" data-i18n="q5-l1">معدل مرات الاستحمام الأسبوعية المعتادة</label>
                                     <span class="text-xs text-slate-400" data-i18n="q5-u1">مرة في الأسبوع</span>
                                 </div>
-                                <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-2">
                                     <button type="button" onclick="changeVal('water', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">-</button>
-                                    <input type="number" id="water" value="3" min="0" class="w-16 text-center font-bold text-slate-800 bg-transparent border-none text-lg pointer-events-none">
+                                    <input type="number" id="water" value="0" min="0" class="w-20 text-center font-bold text-slate-800 bg-white border border-slate-200 rounded-xl py-1.5 text-lg focus:outline-none focus:border-emerald-500">
                                     <button type="button" onclick="changeVal('water', 1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-slate-300 flex items-center justify-center font-bold text-lg text-slate-600 shadow-sm cursor-pointer">+</button>
                                 </div>
                             </div>
@@ -249,7 +257,6 @@
 
     <!-- ملف برمجة التفاعلات والحسابات واللغات الثلاث -->
     <script>
-        // القاموس الموسع: عربية، فرنسية، إنجليزية
         const i18n = {
             ar: {
                 "logo": "بصمتي البيئية", "hero-tag": "تحدّي المناخ يبدأ من الوعي",
@@ -302,12 +309,11 @@
         };
 
         const langRotation = ['ar', 'en', 'fr'];
-        let currentLangIndex = 0; // تبدأ بالعربية
+        let currentLangIndex = 0; 
         let currentStep = 1;
         const totalSteps = 5;
         let chartInstance = null;
 
-        // دالة تدوير اللغات (عربي -> إنجليزي -> فرنسي)
         function rotateLanguage() {
             currentLangIndex = (currentLangIndex + 1) % langRotation.length;
             const lang = langRotation[currentLangIndex];
@@ -315,14 +321,12 @@
             document.documentElement.lang = lang;
             document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
             
-            // تغيير الخط حسب اللغة
             if (lang === 'ar') {
                 document.body.className = "bg-slate-50 text-slate-800 font-ar transition-all duration-300";
             } else {
                 document.body.className = "bg-slate-50 text-slate-800 font-en-fr transition-all duration-300";
             }
 
-            // النص الذي سيظهر على الزر يمثل اللغة القادمة في التدوير
             const nextLangMap = { 'ar': 'English', 'en': 'Français', 'fr': 'العربية' };
             document.getElementById('langBtnText').innerText = nextLangMap[lang];
 
@@ -345,9 +349,10 @@
             }
         }
 
+        // دالة الزيادة والنقصان التفاعلية بمقدار 1 مع دعم الكتابة اليدوية الكاملة
         function changeVal(id, amount) {
             const input = document.getElementById(id);
-            let val = parseInt(input.value) + amount;
+            let val = (parseInt(input.value) || 0) + amount;
             if (val < 0) val = 0;
             input.value = val;
         }
